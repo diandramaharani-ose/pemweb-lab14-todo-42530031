@@ -285,6 +285,46 @@ const getPriorityClass = (priority) => {
 // 8. RENDER DAFTAR TUGAS
 // Menggunakan DocumentFragment dan textContent
 // ==========================================
+// ==========================================
+// LAB CHALLENGE 1
+// PENANDA TENGGAT WAKTU PINTAR
+// ==========================================
+
+const isTaskOverdue = (task) => {
+
+    // Tugas tanpa tenggat tidak dianggap terlambat
+    if (!task.due_date) {
+
+        return false;
+
+    }
+
+    // Tugas yang sudah selesai tidak dianggap terlambat
+    if (Number(task.is_done) === 1) {
+
+        return false;
+
+    }
+
+    // Mengambil tanggal lokal hari ini
+    const today = new Date();
+
+    const year = today.getFullYear();
+
+    const month = String(
+        today.getMonth() + 1
+    ).padStart(2, '0');
+
+    const day = String(
+        today.getDate()
+    ).padStart(2, '0');
+
+    const currentDate = `${year}-${month}-${day}`;
+
+    // Membandingkan tanggal tenggat dengan hari ini
+    return task.due_date < currentDate;
+
+};
 
 const renderTasks = (tasks) => {
 
@@ -302,6 +342,15 @@ const renderTasks = (tasks) => {
             : 'task-item';
 
         li.dataset.id = task.id;
+
+        // Lab Challenge - Periksa status keterlambatan
+const isOverdue = isTaskOverdue(task);
+
+if (isOverdue) {
+
+    li.classList.add('is-overdue');
+
+}
 
         // Bagian kiri kartu tugas
         const left = document.createElement('div');
@@ -372,6 +421,19 @@ const renderTasks = (tasks) => {
             meta.appendChild(duePill);
 
         }
+
+        // Lab Challenge - Badge merah Terlambat
+if (isOverdue) {
+
+    const overduePill = document.createElement('span');
+
+    overduePill.className = 'pill pill-overdue';
+
+    overduePill.textContent = 'Terlambat';
+
+    meta.appendChild(overduePill);
+
+}
 
         info.append(titleEl, meta);
 

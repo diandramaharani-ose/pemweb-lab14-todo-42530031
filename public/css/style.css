@@ -520,3 +520,31 @@ input.is-invalid {
         text-align: center;
     }
 }
+
+/* =====================================
+   LAB CHALLENGE 1
+   OVERDUE HIGHLIGHT
+===================================== */
+
+/* Sorotan kartu tugas terlambat */
+
+.task-item.is-overdue {
+    background: #351b26;
+    border: 1px solid #ef4444;
+    border-left: 5px solid #ef4444;
+}
+
+/* Badge merah terlambat */
+
+.pill-overdue {
+    background: #dc2626;
+    color: #ffffff;
+    border: 1px solid #ef4444;
+    font-weight: 700;
+}
+
+/* Warna judul tugas terlambat */
+
+.task-item.is-overdue .task-title {
+    color: #fecaca;
+}
